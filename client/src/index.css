@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(35, 15%, 96%);
+  --foreground: hsl(25, 15%, 15%);
+  --card: hsl(35, 10%, 92%);
+  --card-foreground: hsl(25, 15%, 20%);
+  --popover: hsl(35, 15%, 96%);
+  --popover-foreground: hsl(25, 15%, 15%);
+  --primary: hsl(25, 45%, 35%);
+  --primary-foreground: hsl(35, 15%, 95%);
+  --secondary: hsl(15, 25%, 45%);
+  --secondary-foreground: hsl(35, 15%, 95%);
+  --muted: hsl(35, 8%, 85%);
+  --muted-foreground: hsl(25, 10%, 45%);
+  --accent: hsl(45, 70%, 55%);
+  --accent-foreground: hsl(25, 15%, 15%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(35, 15%, 82%);
+  --input: hsl(35, 10%, 92%);
+  --ring: hsl(25, 45%, 35%);
+  --chart-1: hsl(25, 45%, 35%);
+  --chart-2: hsl(15, 25%, 45%);
+  --chart-3: hsl(45, 70%, 55%);
+  --chart-4: hsl(35, 8%, 85%);
+  --chart-5: hsl(25, 10%, 45%);
+  --sidebar: hsl(35, 10%, 92%);
+  --sidebar-foreground: hsl(25, 15%, 20%);
+  --sidebar-primary: hsl(25, 45%, 35%);
+  --sidebar-primary-foreground: hsl(35, 15%, 95%);
+  --sidebar-accent: hsl(45, 70%, 55%);
+  --sidebar-accent-foreground: hsl(25, 15%, 15%);
+  --sidebar-border: hsl(35, 15%, 82%);
+  --sidebar-ring: hsl(25, 45%, 35%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Crimson Text', serif;
+  --font-mono: Menlo, monospace;
+  --radius: 12px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 1px 2px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 1px 2px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 2px 4px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 4px 6px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00), 0px 8px 10px -1px hsl(25, 45%, 35% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(25, 45%, 35% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(25, 15%, 8%);
+  --foreground: hsl(35, 15%, 95%);
+  --card: hsl(25, 15%, 12%);
+  --card-foreground: hsl(35, 15%, 90%);
+  --popover: hsl(25, 15%, 8%);
+  --popover-foreground: hsl(35, 15%, 95%);
+  --primary: hsl(25, 45%, 50%);
+  --primary-foreground: hsl(35, 15%, 95%);
+  --secondary: hsl(15, 25%, 60%);
+  --secondary-foreground: hsl(25, 15%, 15%);
+  --muted: hsl(25, 15%, 20%);
+  --muted-foreground: hsl(35, 15%, 70%);
+  --accent: hsl(45, 70%, 65%);
+  --accent-foreground: hsl(25, 15%, 15%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(25, 15%, 25%);
+  --input: hsl(25, 15%, 20%);
+  --ring: hsl(25, 45%, 50%);
+  --chart-1: hsl(25, 45%, 50%);
+  --chart-2: hsl(15, 25%, 60%);
+  --chart-3: hsl(45, 70%, 65%);
+  --chart-4: hsl(25, 15%, 30%);
+  --chart-5: hsl(35, 15%, 60%);
+  --sidebar: hsl(25, 15%, 12%);
+  --sidebar-foreground: hsl(35, 15%, 90%);
+  --sidebar-primary: hsl(25, 45%, 50%);
+  --sidebar-primary-foreground: hsl(35, 15%, 95%);
+  --sidebar-accent: hsl(45, 70%, 65%);
+  --sidebar-accent-foreground: hsl(25, 15%, 15%);
+  --sidebar-border: hsl(25, 15%, 25%);
+  --sidebar-ring: hsl(25, 45%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .carved-border {
+    background-image: 
+      linear-gradient(45deg, transparent 2px, hsl(var(--border)) 2px, hsl(var(--border)) 4px, transparent 4px),
+      linear-gradient(-45deg, transparent 2px, hsl(var(--border)) 2px, hsl(var(--border)) 4px, transparent 4px);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 0;
+  }
+  
+  .wood-texture {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        hsl(var(--card)),
+        hsl(var(--card)) 3px,
+        transparent 3px,
+        transparent 6px
+      );
+  }
+  
+  .ukir-pattern {
+    position: relative;
+  }
+  
+  .ukir-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, hsl(var(--accent) / 0.1) 2px, transparent 2px),
+      radial-gradient(circle at 80% 80%, hsl(var(--accent) / 0.1) 2px, transparent 2px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
